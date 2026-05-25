@@ -1,0 +1,20 @@
+[package]
+name = "stego-wasm"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+web-sys = { version = "0.3", features = ["HtmlImageElement", "CanvasRenderingContext2d", "ImageData"] }
+js-sys = "0.3"
+aes = "0.8"
+ctr = "0.9"
+sha2 = "0.10"
+rand = "0.8"
+
+[profile.release]
+opt-level = "s"
+lto = true
